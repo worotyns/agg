@@ -2,7 +2,7 @@
 
 Simple analytics and product insights for your project. Self-hosted, one binary, SQLite.
 
-Website: [agg.worotyns.ovh](https://agg.worotyns.ovh) · Source: [github.com/worotyns/agg](https://github.com/worotyns/agg)
+Website: [agg.worotyns.ovh](https://agg.worotyns.ovh) · Source: [gitea.worotyns.ovh/worotyns/agg](https://gitea.worotyns.ovh/worotyns/agg)
 
 - **Website analytics out of the box:** page views, visitors, top pages and referrers, over the last hour, day,
   week or month, compared with the period before.
@@ -27,15 +27,16 @@ as events arrive.
 **1. Run the server** (Go 1.27+):
 
 ```sh
-git clone https://github.com/worotyns/agg && cd agg
+git clone https://gitea.worotyns.ovh/worotyns/agg && cd agg
 go build -o agg ./cmd/agg
 ./agg serve
 ```
 
-or with the published image (linux/amd64 and arm64):
+or with the published image (linux/amd64 and arm64). The Gitea Container Registry requires authentication; log in with a token that has `read:package`:
 
 ```sh
-docker run -d --name agg -p 8080:8080 -v agg-data:/data ghcr.io/worotyns/agg:latest
+echo "<token>" | docker login gitea.worotyns.ovh -u worotyns --password-stdin
+docker run -d --name agg -p 8080:8080 -v agg-data:/data gitea.worotyns.ovh/worotyns/agg:latest
 docker logs agg                 # shows the admin token
 ```
 
@@ -185,7 +186,9 @@ named API tokens (API & MCP), which can be revoked one by one. Lost the admin to
 ### Deploy on Fly.io
 
 [`deploy/fly/fly.toml`](deploy/fly/fly.toml) runs the published image on one machine with a 1 GB volume for the
-database. Edit `app` and `AGG_PUBLIC_URL` in it, then:
+database. The Gitea Container Registry requires authentication; if Fly cannot pull the image, rebuild from source by
+removing `[build]` from `fly.toml` and running the deploy command with `--dockerfile Dockerfile` (from the repository
+root). Edit `app` and `AGG_PUBLIC_URL` in it, then:
 
 ```sh
 fly apps create agg-example                     # the app name from fly.toml
@@ -234,7 +237,7 @@ MAXMIND_ACCOUNT_ID=… MAXMIND_LICENSE_KEY=… AGG_GEOIP_IMAGE=<your lookup serv
 docker network create agg-net
 docker run -d --name geoip --network agg-net -v agg-data:/data -e GEOIPLITE2_DATA_DIR=/data/geoip \
   -e GEOIPLITE2_ACCOUNT_ID=… -e GEOIPLITE2_LICENSE_KEY=… <your lookup service image>
-docker run -d --name agg --network agg-net -v agg-data:/data -p 8080:8080 -e AGG_GEOIP_URL=http://geoip:8082 ghcr.io/worotyns/agg
+docker run -d --name agg --network agg-net -v agg-data:/data -p 8080:8080 -e AGG_GEOIP_URL=http://geoip:8082 gitea.worotyns.ovh/worotyns/agg
 ```
 
 **Fly.io:** run the lookup service as a separate private app (no public IP) with its own volume, because a Fly volume

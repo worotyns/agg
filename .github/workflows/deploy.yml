@@ -1,0 +1,141 @@
+name: deploy
+
+# Push to main -> test -> build the static landing-page image -> pin its
+# immutable tag in the central deployment repo (worotyns/doco-cd) -> doco-cd
+# webhook/poll deploys it at https://agg.worotyns.ovh.
+#
+# Repository secrets required:
+#   RELEASE_TOKEN - Gitea PAT with `write:package` (push to the Gitea registry)
+#   DEPLOY_TOKEN  - Gitea PAT with `write:repository` (commit to worotyns/doco-cd)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-doco
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: agg-site
+  DEPLOY_REPO: worotyns/doco-cd
+  DEPLOY_PATH: servers/vps/agg-site/compose.yaml
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+
+      - name: Test
+        run: make test
+
+  deploy:
+    name: Build, push site image and update doco-cd
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Compute image name and tag
+        id: vars
+        run: |
+          server="${GITHUB_SERVER_URL#*://}"
+          registry="${server%%/*}"
+          registry="$(printf '%s' "${registry}" | tr '[:upper:]' '[:lower:]')"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "registry=${registry}" >> "$GITHUB_OUTPUT"
+          echo "image=${registry}/${owner}/${IMAGE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "tag=sha-${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Log in to Gitea Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ steps.vars.outputs.registry }}
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Build and push site image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: site
+          file: site/Dockerfile
+          # The docker-static-website base image is linux/amd64 only.
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.vars.outputs.image }}:${{ steps.vars.outputs.tag }}
+          labels: |
+            org.opencontainers.image.title=agg-site
+            org.opencontainers.image.description=agg landing page
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.vars.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+      - name: Update doco-cd deployment repo
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          IMAGE: ${{ steps.vars.outputs.image }}
+          TAG: ${{ steps.vars.outputs.tag }}
+        run: |
+          set -euo pipefail
+          api="${GITHUB_SERVER_URL}/api/v1"
+          url="${api}/repos/${DEPLOY_REPO}/contents/${DEPLOY_PATH}?ref=main"
+
+          current="$(curl -fsS -H "Authorization: token ${DEPLOY_TOKEN}" "$url")"
+          sha="$(printf '%s' "$current" | jq -r '.sha')"
+          content="$(printf '%s' "$current" | jq -r '.content' | tr -d '\n' | base64 -d)"
+
+          if printf '%s\n' "$content" | grep -qF "${IMAGE}:${TAG}"; then
+            echo "${DEPLOY_PATH} already points at ${IMAGE}:${TAG}"
+            exit 0
+          fi
+
+          updated="$(printf '%s\n' "$content" | sed -E "s|^([[:space:]]*image:[[:space:]]+).*|\1${IMAGE}:${TAG}|")"
+          if [ "$updated" = "$content" ]; then
+            echo "no image line found in ${DEPLOY_PATH}" >&2
+            exit 1
+          fi
+
+          encoded="$(printf '%s' "$updated" | base64 -w0)"
+          payload="$(jq -n \
+            --arg content "$encoded" \
+            --arg sha "$sha" \
+            --arg message "deploy(${IMAGE_NAME}): ${TAG}" \
+            '{content: $content, sha: $sha, message: $message, branch: "main"}')"
+
+          curl -fsS -X PUT \
+            -H "Authorization: token ${DEPLOY_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "$payload" \
+            "${api}/repos/${DEPLOY_REPO}/contents/${DEPLOY_PATH}" >/dev/null
+
+          echo "updated ${DEPLOY_REPO}/${DEPLOY_PATH} -> ${IMAGE}:${TAG}"

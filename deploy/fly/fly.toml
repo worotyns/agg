@@ -7,10 +7,11 @@ primary_region = "waw"
 kill_signal = "SIGTERM"
 kill_timeout = "10s"
 
-# The published multi-arch image. To build from source instead, remove this section and run
-# `fly deploy --config deploy/fly/fly.toml --dockerfile Dockerfile` from the repository root.
+# The published multi-arch image from the Gitea Container Registry (requires registry
+# authentication; if Fly cannot pull it, remove this section and build from source with
+# `fly deploy --config deploy/fly/fly.toml --dockerfile Dockerfile` from the repository root).
 [build]
-  image = "ghcr.io/worotyns/agg:latest"
+  image = "gitea.worotyns.ovh/worotyns/agg:latest"
 
 [env]
   AGG_PUBLIC_URL = "https://agg-example.fly.dev"

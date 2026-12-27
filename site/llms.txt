@@ -3,11 +3,11 @@
 > Self-hosted, simple web analytics and product insights in one binary (Go + SQLite). A 3 KB script sends page views and the developer's own `agg.track(name, props)` events (batched, retried, enriched with path, referrer, browser, OS and device); you define real-time aggregates (count, sum, distinct count, last value, last time; grouped by any field; ranked inside groups) over sliding windows from 5 minutes to 30 days; you look at them in a built-in UI or Grafana/Prometheus, get alerts by browser push or webhook, read values as JSON, and configure everything from an AI assistant through the built-in MCP server.
 
 Licence: Elastic License 2.0 (source-available; free to self-host). Author: Mateusz Worotynski aka worotyns <i@worotyns.ovh>.
-Website: https://agg.worotyns.ovh · Source: https://github.com/worotyns/agg
+Website: https://agg.worotyns.ovh · Source: https://gitea.worotyns.ovh/worotyns/agg
 
 ## Setup
 
-1. Run: `docker run -d -p 8080:8080 -v agg-data:/data ghcr.io/worotyns/agg:latest`, or on Fly.io with `deploy/fly/fly.toml` (one machine + volume; see the README), or from source: `go build -o agg ./cmd/agg && ./agg serve`. The first start prints an admin token (log in to the UI with it; `agg reset-admin-token` makes a new one). UI on port 8080. In production put it behind HTTPS and set `AGG_PUBLIC_URL`.
+1. Run: log in to the Gitea registry with a `read:package` token (`echo "<token>" | docker login gitea.worotyns.ovh -u worotyns --password-stdin`), then `docker run -d -p 8080:8080 -v agg-data:/data gitea.worotyns.ovh/worotyns/agg:latest`, or on Fly.io with `deploy/fly/fly.toml` (one machine + volume; see the README), or from source: `go build -o agg ./cmd/agg && ./agg serve`. The first start prints an admin token (log in to the UI with it; `agg reset-admin-token` makes a new one). UI on port 8080. In production put it behind HTTPS and set `AGG_PUBLIC_URL`.
 2. Create a site and choose a preset: `website` (page views, visitors, top pages, referrers, browsers, devices, traffic-stopped alert), `shop` (website + purchases, revenue, purchases per product, bestsellers per category, product viewers, last purchase, average order value, conversion rate, no-orders and revenue-drop alerts), `saas` (website + sign-ups per plan, active users, feature usage, users per feature, sign-up rate, no-sign-ups alert), `publisher` (website + most read articles, readers per section).
 3. Install on every page, before `</head>`: `<script async src="https://AGG_HOST/agg.js" data-site="pk_SITE_KEY"></script>`
 4. Send events from your code: `agg.track('feature_used', { feature: 'export_pdf' })`, `agg.track('sign_up', { plan: 'pro' })`, `agg.track('article_read', { article, title, section })`, shop: `agg.track('product_view', { id, name, category, price })`, `agg.track('add_to_cart', { id, name, category, price, quantity })`, `agg.track('purchase', { order_id, value, currency, items: [{ id, name, category, price, quantity }] }, order_id)` (third argument = dedupe id). From a backend, cron job or CI: `curl -X POST https://AGG_HOST/e -H 'Content-Type: application/json' -d '{"site":"pk_…","events":[{"name":"invoice_paid","id":"inv-42","props":{"amount":49}}]}'` (≤ 100 events per request; `id` dedupes for 48 h; if the site restricts allowed origins, also send `-H 'Origin: <an allowed origin>'`; curl's User-Agent sets `meta.bot = true` but events are still counted).
@@ -46,14 +46,14 @@ Not a full web analytics suite: no sessions, funnels, user profiles or session r
 
 ## Docs
 
-- [README](https://github.com/worotyns/agg/blob/main/README.md): setup, configuration, production
-- [Aggregates](https://github.com/worotyns/agg/blob/main/docs/aggregates.md)
-- [Browser SDK](https://github.com/worotyns/agg/blob/main/docs/sdk.md)
-- [Alerts](https://github.com/worotyns/agg/blob/main/docs/alerts.md)
-- [MCP](https://github.com/worotyns/agg/blob/main/docs/mcp.md)
-- [HTTP API](https://github.com/worotyns/agg/blob/main/docs/api.md)
-- [Prometheus and Grafana](https://github.com/worotyns/agg/blob/main/docs/prometheus-grafana.md)
+- [README](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/README.md): setup, configuration, production
+- [Aggregates](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/aggregates.md)
+- [Browser SDK](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/sdk.md)
+- [Alerts](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/alerts.md)
+- [MCP](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/mcp.md)
+- [HTTP API](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/api.md)
+- [Prometheus and Grafana](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/docs/prometheus-grafana.md)
 
 ## Optional
 
-- [Architecture](https://github.com/worotyns/agg/blob/main/ARCHITECTURE.md): components, ingestion, storage, security
+- [Architecture](https://gitea.worotyns.ovh/worotyns/agg/src/branch/main/ARCHITECTURE.md): components, ingestion, storage, security

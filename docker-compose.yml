@@ -6,7 +6,9 @@
 services:
   agg:
     build: .
-    image: ghcr.io/worotyns/agg
+    image: gitea.worotyns.ovh/worotyns/agg
+    # Built locally by `docker compose up`; the published image lives in the
+    # Gitea Container Registry (log in first with a read:package token).
     ports: ["8080:8080"]
     volumes: ["agg-data:/data"]
     environment:
