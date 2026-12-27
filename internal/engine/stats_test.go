@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/query"
-	"github.com/worotyns/agg/internal/testutil"
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/query"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
 )
 
 func leave(path string, ms float64) engine.IncomingEvent {

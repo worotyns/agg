@@ -9,7 +9,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
 )
 
 var ErrNotFound = errors.New("not found")

@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/export"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/preset"
-	"github.com/worotyns/agg/internal/privacy"
-	"github.com/worotyns/agg/internal/query"
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/export"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/preset"
+	"gitea.worotyns.ovh/worotyns/agg/internal/privacy"
+	"gitea.worotyns.ovh/worotyns/agg/internal/query"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {

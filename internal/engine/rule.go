@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
-	"github.com/worotyns/agg/internal/model"
 )
 
 // Rule is a compiled aggregate definition.

@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/worotyns/agg/internal/preset"
-	"github.com/worotyns/agg/internal/testutil"
+	"gitea.worotyns.ovh/worotyns/agg/internal/preset"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
 )
 
 // Every preset must apply cleanly to an empty site, and applying it twice must change nothing.

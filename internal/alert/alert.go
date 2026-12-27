@@ -18,11 +18,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/worotyns/agg/internal/export"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/query"
-	"github.com/worotyns/agg/internal/store"
-	"github.com/worotyns/agg/internal/webpush"
+	"gitea.worotyns.ovh/worotyns/agg/internal/export"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/query"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/webpush"
 )
 
 type Engine struct {

@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/query"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/query"
 )
 
 type Family struct {

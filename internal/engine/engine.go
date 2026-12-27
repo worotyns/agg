@@ -13,10 +13,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/worotyns/agg/internal/geo"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/privacy"
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/geo"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/privacy"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 type Options struct {

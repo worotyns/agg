@@ -7,10 +7,10 @@ import (
 	"sort"
 	"strings"
 
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/ast"
 	"github.com/expr-lang/expr/vm"
-	"github.com/worotyns/agg/internal/model"
 )
 
 var FormulaUnits = []string{"number", "percent", "currency", "duration"}

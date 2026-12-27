@@ -7,11 +7,11 @@ import (
 	"context"
 	"errors"
 
-	"github.com/worotyns/agg/internal/alert"
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/query"
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/alert"
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/query"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 type Aggregate struct {

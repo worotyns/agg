@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/alert"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/preset"
-	"github.com/worotyns/agg/internal/store"
-	"github.com/worotyns/agg/internal/webpush"
-	"github.com/worotyns/agg/web"
+	"gitea.worotyns.ovh/worotyns/agg/internal/alert"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/preset"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/webpush"
+	"gitea.worotyns.ovh/worotyns/agg/web"
 )
 
 const settingVAPID = "vapid_keys"

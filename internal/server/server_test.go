@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
+	"gitea.worotyns.ovh/worotyns/agg/internal/alert"
+	"gitea.worotyns.ovh/worotyns/agg/internal/export"
+	"gitea.worotyns.ovh/worotyns/agg/internal/server"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
+	"gitea.worotyns.ovh/worotyns/agg/internal/webpush"
 	"github.com/prometheus/common/expfmt"
 	pmodel "github.com/prometheus/common/model"
-	"github.com/worotyns/agg/internal/alert"
-	"github.com/worotyns/agg/internal/export"
-	"github.com/worotyns/agg/internal/server"
-	"github.com/worotyns/agg/internal/testutil"
-	"github.com/worotyns/agg/internal/webpush"
 )
 
 const adminToken = "test-admin-token"

@@ -1,4 +1,4 @@
-module github.com/worotyns/agg
+module gitea.worotyns.ovh/worotyns/agg
 
 go 1.27.1
 

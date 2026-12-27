@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/geo"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/testutil"
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/geo"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
 )
 
 // benchFixture sets up a site with a realistic mix of aggregates: counts, a sum, distinct visitors,

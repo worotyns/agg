@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/export"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/export"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 func (s *Server) collect(r *http.Request, site model.Site, e model.Export) ([]export.Sample, error) {

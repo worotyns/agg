@@ -16,12 +16,12 @@ import (
 	"time"
 	_ "time/tzdata" // alert schedules use IANA timezones; the distroless image has no zoneinfo
 
-	"github.com/worotyns/agg/internal/alert"
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/geo"
-	"github.com/worotyns/agg/internal/server"
-	"github.com/worotyns/agg/internal/store"
-	"github.com/worotyns/agg/internal/webpush"
+	"gitea.worotyns.ovh/worotyns/agg/internal/alert"
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/geo"
+	"gitea.worotyns.ovh/worotyns/agg/internal/server"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/webpush"
 )
 
 var version = "dev"

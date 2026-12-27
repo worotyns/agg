@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/worotyns/agg/internal/alert"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/testutil"
-	"github.com/worotyns/agg/internal/webpush"
+	"gitea.worotyns.ovh/worotyns/agg/internal/alert"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
+	"gitea.worotyns.ovh/worotyns/agg/internal/webpush"
 )
 
 type hooks struct {

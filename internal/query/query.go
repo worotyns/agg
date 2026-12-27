@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 type Querier struct {

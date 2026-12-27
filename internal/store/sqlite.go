@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
 	_ "modernc.org/sqlite"
 )
 

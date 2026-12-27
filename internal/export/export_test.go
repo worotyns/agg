@@ -18,14 +18,14 @@ import (
 	"testing"
 	"time"
 
+	"gitea.worotyns.ovh/worotyns/agg/internal/engine"
+	"gitea.worotyns.ovh/worotyns/agg/internal/export"
+	"gitea.worotyns.ovh/worotyns/agg/internal/model"
+	"gitea.worotyns.ovh/worotyns/agg/internal/testutil"
 	"github.com/prometheus/client_golang/prometheus/testutil/promlint"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/prometheus/common/expfmt"
 	pmodel "github.com/prometheus/common/model"
-	"github.com/worotyns/agg/internal/engine"
-	"github.com/worotyns/agg/internal/export"
-	"github.com/worotyns/agg/internal/model"
-	"github.com/worotyns/agg/internal/testutil"
 )
 
 type env struct {

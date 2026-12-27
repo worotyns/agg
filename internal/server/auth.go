@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/worotyns/agg/internal/store"
+	"gitea.worotyns.ovh/worotyns/agg/internal/store"
 )
 
 const (
